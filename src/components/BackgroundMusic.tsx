@@ -191,7 +191,7 @@ const BackgroundMusic = forwardRef<BackgroundMusicHandle, { visible: boolean }>(
         </div>
 
         {visible && !erro && (
-          <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-white/85 backdrop-blur px-3.5 py-2 shadow-lg border border-white">
+          <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2 rounded-full bg-white/85 backdrop-blur px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-lg border border-white">
             <button
               type="button"
               onClick={togglePlay}

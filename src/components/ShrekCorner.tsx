@@ -14,16 +14,16 @@ function CardShrek({ titulo, gif, emoji }: { titulo: string; gif: string; emoji:
       transition={{ duration: 0.6 }}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.92 }}
-      className="bg-white rounded-3xl p-4 shadow-md flex flex-col items-center justify-start gap-3 h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-lilac"
+      className="bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 shadow-md flex flex-col items-center justify-start gap-2 sm:gap-3 h-full w-full min-w-0 overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-lilac"
     >
-      <div className="w-full aspect-square rounded-2xl bg-pastel-baby/50 overflow-hidden flex items-center justify-center">
+      <div className="w-full aspect-square rounded-xl sm:rounded-2xl bg-pastel-baby/50 overflow-hidden flex items-center justify-center">
         {erro ? (
-          <span className="text-6xl" aria-hidden>{emoji}</span>
+          <span className="text-5xl sm:text-6xl" aria-hidden>{emoji}</span>
         ) : (
           <img src={gif} alt={titulo} loading="lazy" onError={() => setErro(true)} className="w-full h-full object-cover" />
         )}
       </div>
-      <p className="font-romantic text-[21px] sm:text-[23px] px-1 text-center break-words">{titulo}</p>
+      <p className="font-romantic text-[18px] sm:text-[22px] w-full px-0.5 sm:px-1 text-center break-words [overflow-wrap:anywhere]">{titulo}</p>
     </motion.button>
   );
 }
@@ -39,7 +39,7 @@ export default function ShrekCorner() {
 
   return (
     <Section id="shrek" title="Cantinho do Shrek" subtitle="Momentos do Shrek que me lembram você">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
         {shrekCards.map((c) => (
           <CardShrek key={c.id} titulo={c.titulo} gif={c.gif} emoji={c.emoji} />
         ))}
@@ -51,7 +51,7 @@ export default function ShrekCorner() {
           initial={{ opacity: 0, y: 12, rotate: -2 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 200, damping: 14 }}
-          className="card-carta max-w-md p-6 text-center font-romantic text-[24px] sm:text-[26px]"
+          className="card-carta w-full max-w-md p-4 sm:p-6 text-center font-romantic text-[21px] sm:text-[26px] break-words"
         >
           “{shrekQuotes[indice]}”
         </motion.div>

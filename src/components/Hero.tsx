@@ -30,7 +30,7 @@ export default function Hero({ onOpen }: { onOpen: () => void }) {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="relative text-white/90 font-semibold tracking-widest uppercase text-sm"
+        className="relative text-white/90 font-semibold tracking-widest uppercase text-xs sm:text-sm max-w-md"
       >
         Um presente pra você, minha godinha! 💖
       </motion.p>
@@ -39,7 +39,7 @@ export default function Hero({ onOpen }: { onOpen: () => void }) {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, ease: 'easeOut' }}
-        className="relative font-display text-6xl sm:text-8xl text-white drop-shadow-[0_4px_12px_rgba(120,60,140,0.35)] mt-4"
+        className="relative font-display text-4xl sm:text-6xl md:text-8xl leading-tight text-white drop-shadow-[0_4px_12px_rgba(120,60,140,0.35)] mt-4 max-w-full break-words"
       >
         {config.nome}
       </motion.h1>
@@ -48,7 +48,7 @@ export default function Hero({ onOpen }: { onOpen: () => void }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.9, duration: 1 }}
-        className="relative mt-6 max-w-md text-lg sm:text-xl text-white font-semibold"
+        className="relative mt-6 max-w-md text-base sm:text-xl text-white font-semibold"
       >
         Hoje é o seu dia! E preparei algo muito especial para você.
       </motion.p>
@@ -60,7 +60,7 @@ export default function Hero({ onOpen }: { onOpen: () => void }) {
         transition={{ delay: 1.6 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
-        className="relative mt-10 rounded-full bg-white px-8 py-4 font-extrabold text-pastel-rose-600 text-pink-500 shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
+        className="relative mt-8 sm:mt-10 rounded-full bg-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-extrabold text-pink-500 shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
       >
         Abrir surpresa 🎁
       </motion.button>

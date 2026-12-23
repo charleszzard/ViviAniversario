@@ -26,7 +26,7 @@ export default function BirthdayCake() {
           aria-label={apagadas ? 'Velinhas apagadas' : 'Apagar as velinhas'}
           className="relative focus:outline-none"
         >
-          <svg viewBox="0 0 300 260" className="w-64 sm:w-80 h-auto" role="img">
+          <svg viewBox="0 0 300 260" className="w-56 sm:w-80 max-w-full h-auto" role="img">
             <rect x="40" y="170" width="220" height="60" rx="18" fill="#F9C6D9" />
             <rect x="40" y="170" width="220" height="14" rx="7" fill="#fff" opacity="0.7" />
             <rect x="60" y="110" width="180" height="60" rx="16" fill="#D9C6F2" />
@@ -66,7 +66,7 @@ export default function BirthdayCake() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="mt-10 max-w-xl text-center font-display text-3xl sm:text-4xl text-pink-500 leading-snug"
+              className="mt-8 sm:mt-10 max-w-xl px-2 text-center font-display text-2xl sm:text-4xl text-pink-500 leading-snug break-words"
             >
               Feliz aniversário! Que sua vida seja repleta de momentos tão lindos quanto você! Amo muito voce meu nenê! 💖
             </motion.p>

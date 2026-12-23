@@ -7,7 +7,7 @@ export default function LoveLetter() {
 
   return (
     <Section id="declaracao" title="De Charlin para Vivi">
-      <div className="relative card-carta px-6 py-12 sm:px-14 sm:py-16 text-center overflow-hidden bg-gradient-to-br from-white to-pastel-rose/40">
+      <div className="relative card-carta px-5 py-8 sm:px-14 sm:py-16 text-center overflow-hidden bg-gradient-to-br from-white to-pastel-rose/40">
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
@@ -21,7 +21,7 @@ export default function LoveLetter() {
           </motion.span>
         ))}
 
-        <div className="relative space-y-6 font-body text-lg sm:text-xl leading-relaxed text-slate-700">
+        <div className="relative space-y-5 sm:space-y-6 font-body text-base sm:text-xl leading-relaxed text-slate-700 break-words">
           {paragrafos.map((p, i) => (
             <motion.p
               key={i}
