@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  @apply font-body text-slate-700 bg-pastel-butter/40 antialiased;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.polaroid {
+  @apply bg-white p-3 pb-6 shadow-[0_10px_25px_-8px_rgba(120,80,140,0.35)] rounded-sm;
+}
+
+.card-carta {
+  @apply rounded-3xl bg-white/80 backdrop-blur shadow-lg border border-white;
+}
+
+/* Fonte manuscrita romântica para as legendas das polaroids */
+.font-romantic {
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #53365a;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
