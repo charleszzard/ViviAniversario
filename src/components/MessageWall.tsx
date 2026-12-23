@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { X } from 'lucide-react';
 import { messages, Message } from '../data/messages';
 import Section from './Section';
 
@@ -7,6 +8,15 @@ const cores = ['bg-pastel-rose', 'bg-pastel-lilac', 'bg-pastel-butter', 'bg-past
 
 export default function MessageWall() {
   const [carta, setCarta] = useState<Message | null>(null);
+
+  useEffect(() => {
+    if (!carta) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCarta(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [carta]);
 
   return (
     <Section id="mensagens" title="Mensagens de pessoas especiais" subtitle="Cada uma delas tem um recadinho para você.">
@@ -49,8 +59,16 @@ export default function MessageWall() {
               exit={{ scale: 0.7, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 180, damping: 18 }}
               onClick={(e) => e.stopPropagation()}
-              className="card-carta max-w-md w-full max-h-[85svh] overflow-y-auto overscroll-contain p-5 sm:p-8 text-center my-auto"
+              className="relative card-carta max-w-md w-full max-h-[85svh] overflow-y-auto overscroll-contain p-5 sm:p-8 text-center my-auto"
             >
+              <button
+                type="button"
+                onClick={() => setCarta(null)}
+                aria-label="Fechar mensagem"
+                className="sticky top-0 ml-auto -mr-1 -mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-pastel-lilac/80 text-slate-700 shadow-sm hover:bg-pastel-lilac focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
+              >
+                <X className="h-5 w-5" />
+              </button>
               <Avatar src={carta.photo} nome={carta.name} grande />
               <h3 className="mt-3 sm:mt-4 font-display text-2xl sm:text-3xl text-pink-500 break-words">{carta.name}</h3>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700 whitespace-pre-line break-words">{carta.text}</p>

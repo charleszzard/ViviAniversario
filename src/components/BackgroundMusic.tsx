@@ -12,7 +12,9 @@ interface YTPlayer {
   playVideo: () => void;
   pauseVideo: () => void;
   setVolume: (volume: number) => void;
+  mute: () => void;
   unMute: () => void;
+  isMuted: () => boolean;
   destroy: () => void;
 }
 
@@ -53,27 +55,32 @@ const BackgroundMusic = forwardRef<BackgroundMusicHandle, { visible: boolean }>(
     const containerRef = useRef<HTMLDivElement | null>(null);
     const playerRef = useRef<YTPlayer | null>(null);
     const readyRef = useRef(false);
-    const pendingPlayRef = useRef(false);
+    const playingRef = useRef(false);
+    const userMutedRef = useRef(false);
     const volumeRef = useRef(DEFAULT_VOLUME);
 
-    const [playing, setPlaying] = useState(false);
+    const [muted, setMuted] = useState(false);
     const [volume, setVolume] = useState(DEFAULT_VOLUME);
     const [erro, setErro] = useState(false);
 
-    function startPlayback() {
+    function ensurePlaying() {
       const player = playerRef.current;
-      if (!player || !readyRef.current) {
-        pendingPlayRef.current = true;
-        return;
+      if (!player || !readyRef.current || userMutedRef.current) return;
+      try {
+        player.unMute();
+        player.setVolume(volumeRef.current);
+        player.playVideo();
+      } catch {
+        // Ignora caso o navegador bloqueie antes de interação do usuário
       }
-      pendingPlayRef.current = false;
-      player.unMute();
-      player.setVolume(volumeRef.current);
-      player.playVideo();
     }
 
     useImperativeHandle(ref, () => ({
-      play: startPlayback,
+      play: () => {
+        userMutedRef.current = false;
+        setMuted(false);
+        ensurePlaying();
+      },
     }));
 
     useEffect(() => {
@@ -89,40 +96,53 @@ const BackgroundMusic = forwardRef<BackgroundMusicHandle, { visible: boolean }>(
         playerRef.current = new window.YT.Player(host, {
           videoId: VIDEO_ID,
           playerVars: {
-            autoplay: 0,
+            autoplay: 1,
+            mute: 0,
             controls: 0,
             loop: 1,
             playlist: VIDEO_ID,
             playsinline: 1,
             rel: 0,
+            enablejsapi: 1,
+            origin: window.location.origin,
           },
           events: {
             onReady: (event) => {
               if (!mounted) return;
               readyRef.current = true;
               event.target.setVolume(volumeRef.current);
-              if (pendingPlayRef.current) {
-                pendingPlayRef.current = false;
-                event.target.unMute();
-                event.target.setVolume(volumeRef.current);
-                event.target.playVideo();
+              if (!userMutedRef.current) {
+                try {
+                  event.target.unMute();
+                  event.target.playVideo();
+                } catch {
+                  // Será iniciado na primeira interação do usuário
+                }
               }
             },
             onStateChange: (event) => {
               if (!mounted || !window.YT?.PlayerState) return;
               if (event.data === window.YT.PlayerState.PLAYING) {
-                setPlaying(true);
+                playingRef.current = true;
+                if (!userMutedRef.current) {
+                  try {
+                    event.target.unMute();
+                    event.target.setVolume(volumeRef.current);
+                  } catch {
+                    // Ignora
+                  }
+                }
               } else if (
                 event.data === window.YT.PlayerState.PAUSED ||
                 event.data === window.YT.PlayerState.ENDED
               ) {
-                setPlaying(false);
+                playingRef.current = false;
               }
             },
             onError: () => {
               if (!mounted) return;
               setErro(true);
-              setPlaying(false);
+              playingRef.current = false;
             },
           },
         });
@@ -145,28 +165,51 @@ const BackgroundMusic = forwardRef<BackgroundMusicHandle, { visible: boolean }>(
         }
       }
 
+      // Garante início na primeira interação caso o navegador bloqueie autoplay inicial
+      function handleFirstInteraction() {
+        if (!userMutedRef.current && !playingRef.current) {
+          ensurePlaying();
+        }
+      }
+
+      window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+      window.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+      window.addEventListener('click', handleFirstInteraction, { passive: true });
+      window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+
       return () => {
         mounted = false;
+        window.removeEventListener('pointerdown', handleFirstInteraction);
+        window.removeEventListener('touchstart', handleFirstInteraction);
+        window.removeEventListener('click', handleFirstInteraction);
+        window.removeEventListener('keydown', handleFirstInteraction);
         playerRef.current?.destroy();
         playerRef.current = null;
         readyRef.current = false;
+        playingRef.current = false;
         if (containerRef.current) {
           containerRef.current.innerHTML = '';
         }
       };
     }, []);
 
-    function togglePlay() {
+    function toggleMute() {
       const player = playerRef.current;
-      if (!player || !readyRef.current) {
-        pendingPlayRef.current = true;
-        return;
-      }
-      if (playing) {
-        player.pauseVideo();
+      const nextMuted = !muted;
+      userMutedRef.current = nextMuted;
+      setMuted(nextMuted);
+
+      if (!player || !readyRef.current) return;
+
+      if (nextMuted) {
+        player.mute();
       } else {
         player.unMute();
-        player.setVolume(volumeRef.current);
+        player.setVolume(volumeRef.current > 0 ? volumeRef.current : DEFAULT_VOLUME);
+        if (volumeRef.current === 0) {
+          volumeRef.current = DEFAULT_VOLUME;
+          setVolume(DEFAULT_VOLUME);
+        }
         player.playVideo();
       }
     }
@@ -174,10 +217,19 @@ const BackgroundMusic = forwardRef<BackgroundMusicHandle, { visible: boolean }>(
     function handleVolumeChange(nextVolume: number) {
       volumeRef.current = nextVolume;
       setVolume(nextVolume);
+      const isNowMuted = nextVolume === 0;
+      userMutedRef.current = isNowMuted;
+      setMuted(isNowMuted);
+
       const player = playerRef.current;
-      if (player && readyRef.current) {
+      if (!player || !readyRef.current) return;
+
+      if (isNowMuted) {
+        player.mute();
+      } else {
         player.unMute();
         player.setVolume(nextVolume);
+        player.playVideo();
       }
     }
 
@@ -194,17 +246,17 @@ const BackgroundMusic = forwardRef<BackgroundMusicHandle, { visible: boolean }>(
           <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2 rounded-full bg-white/85 backdrop-blur px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-lg border border-white">
             <button
               type="button"
-              onClick={togglePlay}
-              aria-label={playing ? 'Pausar música de fundo' : 'Tocar música de fundo'}
+              onClick={toggleMute}
+              aria-label={muted ? 'Ativar som' : 'Silenciar música'}
               className="flex h-8 w-8 items-center justify-center rounded-full bg-pastel-rose/70 text-pink-600 transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
             >
-              {playing && volume > 0 ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              {!muted && volume > 0 ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
             </button>
             <input
               type="range"
               min={0}
               max={100}
-              value={volume}
+              value={muted ? 0 : volume}
               onChange={(e) => handleVolumeChange(Number(e.target.value))}
               aria-label="Volume da música"
               className="hidden sm:block w-20 accent-pink-400 cursor-pointer"
