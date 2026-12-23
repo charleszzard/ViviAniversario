@@ -9,7 +9,7 @@ export interface Message {
 
 export const messages: Message[] = [
   {
-    id: '1',
+    id: '8',
     name: 'Sua mamãe',
     photo: '/photos/m1.jpg',
     text: `Filha, quando descobri que estava grávida de você, confesso que fiquei assustada, pois não esperava por aquela notícia... Seu pai, por outro lado, ficou todo feliz e radiante!
@@ -76,7 +76,7 @@ Paty ❤️`,
     text: 'Feliz aniversário, Vivi! ❤️ Que seu novo ciclo seja repleto de alegrias, amor e momentos especiais! Eu, Henrique e Manu adoramos nossos momentos juntos e somos muito felizes por compartilhar tantas risadas e boas lembranças com você. Que você continue sempre com esse seu jeitinho meigo, divertido e tão especial, que alegra os nossos dias. Que nunca faltem motivos para sorrir! Amamos você! 🥰🎂💕',
   },
   {
-    id: '8',
+    id: '1',
     name: 'Aninha Sueliiii',
     photo: '/photos/a3.jpg',
     text: `Sabe aquela pessoa que te irrita, te tira do sério, mas mesmo assim você ama sempre mais? Essa é você, minha Fátima. Nem eu sei dizer como te aguento por tantos anos. Está pensando que só porque é o seu aniversário eu vou te bajular? Não mesmo! Uma amizade de verdade é assim. Tem sinceridade, porque sabe que sobra amor mais do que tudo. Você é a família que eu escolhi para mim. Como toda família, tem briga, reconciliação e muita união. Ter a sua amizade é uma das minhas maiores certezas. Deus colocou no meu caminho a pessoa mais maravilhosa, que torna a vida mais doce e turbulenta, tudo ao mesmo tempo. Todo mundo tem ciúmes da gente. E quer saber? Eu acho é pouco! Aprendemos a nos respeitar e foi com muita dedicação que fizemos a nossa amizade acontecer. Nem todo mundo tem a mesma disposição. Como eu sei que você ama elogios, vou encerrar essa mensagem de um jeito fofo só para te agradar. Eu quero ser a sua amiga pelos próximos 90 anos!
